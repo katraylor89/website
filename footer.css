@@ -1,0 +1,21 @@
+.page-footer {
+  box-sizing: border-box;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: 82%;
+  height: 45px;
+  text-align: center;
+  font: 14px/41px "Trebuchet MS", Arial, sans-serif;
+  color: #f5f3ff;
+  background: #2d2845;
+  border: 2px solid #b794f6;
+}
+
+@media (max-width: 600px) {
+  .page-footer {
+    width: 94%;
+  }
+}

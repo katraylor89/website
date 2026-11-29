@@ -1,0 +1,60 @@
+:root {
+  --menu-width: 260px;
+  --menu-bg: #000;
+  --menu-text: #696969;
+  --menu-hover: #414A4C;
+  --menu-accent: #8A2BE2;
+  --menu-speed: 0.3s;
+}
+
+.menu-wrap { position: fixed; top: 0; left: 0; height: 100vh; z-index: 1000; }
+
+.menu-toggle {
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  width: 44px; height: 44px; padding: 10px;
+  border: none; border-radius: 6px; background: var(--menu-bg); cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.menu-toggle span {
+  display: block; height: 3px; width: 100%;
+  background: var(--menu-text); border-radius: 2px;
+  transition: transform var(--menu-speed), opacity var(--menu-speed);
+}
+
+.side-menu {
+  position: absolute; top: 0; left: 0;
+  width: var(--menu-width); height: 100vh;
+  padding: 80px 0 24px;
+  background: var(--menu-bg);
+  box-shadow: 2px 0 12px rgba(0,0,0,.3);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform var(--menu-speed) ease;
+}
+.side-menu ul { list-style: none; margin: 0; padding: 0; }
+.side-menu a {
+  display: block; padding: 14px 24px;
+  color: var(--menu-text); text-decoration: none;
+  font-family: system-ui, sans-serif; font-size: 1rem;
+  border-left: 4px solid transparent;
+  transition: background .2s, border-color .2s;
+}
+.side-menu a:hover, .side-menu a:focus {
+  background: var(--menu-hover); border-left-color: var(--menu-accent);
+}
+.side-menu a[aria-current="page"] { border-left-color: var(--menu-accent); font-weight: 600; }
+
+/* Indented sub-links */
+.side-menu .submenu a {
+  padding-left: 44px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Open state */
+.menu-wrap.open .side-menu { transform: translateX(0); }
+
+/* Hamburger turns into an X while open */
+.menu-wrap.open .menu-toggle span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+.menu-wrap.open .menu-toggle span:nth-child(2) { opacity: 0; }
+.menu-wrap.open .menu-toggle span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }

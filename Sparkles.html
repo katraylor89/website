@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./menu.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sparkles: Interactive Particle Animation | Kaydee af.</title>
+  <meta name="description" content="Sparkles is an interactive Three.js animation: particles of light follow your pointer, bounce on a mirror floor and twinkle.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kaydee af.">
+  <meta property="og:title" content="Sparkles: Interactive Particle Animation">
+  <meta property="og:description" content="Sparkles is an interactive Three.js animation: particles of light follow your pointer, bounce on a mirror floor and twinkle.">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@latest",
+        "three/webgpu": "https://esm.sh/three@latest/webgpu",
+        "three/tsl": "https://esm.sh/three@latest/tsl",
+        "three/addons/": "https://esm.sh/three@latest/examples/jsm/",
+        "tweakpane": "https://esm.sh/tweakpane@latest"
+      }
+    }
+  </script>
+</head>
+<body>
+    <body>
+  <!--THIS IS FOR HAMBURGER MENU. This goes on every page for your menu.-->
+  <header>
+    <div class="menu-wrap" id="menuWrap">
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Open menu" aria-expanded="false" aria-controls="sideMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="side-menu" id="sideMenu" aria-label="Site pages">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="index.html#animations-heading">Animations</a>
+            <ul class="submenu">
+              <li><a href="Sparkles.html">Sparkles</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!--END OF HAMBURGER MENU-->
+
+  <!-- the rest of your page content goes here -->
+
+  <script type="module" src="./script.js"></script>
+  <script src="menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+.home {
+  margin: 0;
+  min-height: 100vh;
+  color: #eee;
+  font-family: system-ui, sans-serif;
+}
+
+.home main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 96px 16px 48px;
+}
+
+.home h1 {
+  margin: 0 0 32px;
+  font-size: 2.5rem;
+}
+
+.home section > h2 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+/* Animation cards */
+.animations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.animations article {
+  height: 100%;
+}
+
+.animations a {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  border: 1px solid #2a2a30;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.animations a:hover,
+.animations a:focus-visible {
+  border-color: #ff9e3d;
+}
+
+.animations h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.animations p {
+  margin: 0;
+  color: #999;
+  line-height: 1.5;
+}

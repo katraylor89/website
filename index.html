@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaydee af. | Interactive Web Animations</title>
+  <meta name="description" content="Interactive web animations by Kaydee af., including Sparkles, glowing particles that follow your pointer.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kaydee af.">
+  <meta property="og:title" content="Kaydee af. | Interactive Web Animations">
+  <meta property="og:description" content="Interactive web animations by Kaydee af., including Sparkles, glowing particles that follow your pointer.">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="footer.css">
+</head>
+<body class="home">
+
+  <!-- Hamburger menu -->
+  <header>
+    <div class="menu-wrap" id="menuWrap">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sideMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="side-menu" id="sideMenu" aria-label="Site pages">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li>
+            <a href="index.html#animations-heading">Animations</a>
+            <ul class="submenu">
+              <li><a href="Sparkles.html">Sparkles</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Website content -->
+  <div class="site-layout">
+    <div class="site-header">
+      <h1>Kaydee af.</h1>
+    </div>
+
+    <div class="content-container">
+      <div class="welcome">
+        <h3>Welcome</h3>
+        <p>CONTENT HERE BEAUTIFUL.</p>
+
+        <main>
+          <h2>Goddess Kaydee af.</h2>
+
+          <section aria-labelledby="animations-heading">
+            <h2 id="animations-heading">PLAY WITH MY GOODIES</h2>
+
+            <ul class="animations">
+              <li>
+                <article>
+                  <a href="Sparkles.html">
+                    <h3>Le Sparkles</h3>
+                    <p>Particles of light that follow your pointer. Click for a burst, press space to pause.</p>
+                  </a>
+                </article>
+              </li>
+            </ul>
+          </section>
+
+          <p></p> <!-- empty paragraph adds space above the quote -->
+        </main>
+      </div>
+
+      <blockquote class="quote-block">
+        <p>"Your quote goes here."</p>
+      </blockquote>
+
+      <div class="box-row">
+        <div class="box">Box 1</div>
+        <div class="box">Box 2</div>
+        <div class="box">Box 3</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer: outside .site-layout, so it stays fixed to the bottom of the window -->
+  <div class="page-footer">&copy; 2026 Kaydee af.</div>
+
+  <script src="menu.js"></script>
+</body>
+</html>
