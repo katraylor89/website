@@ -1,4 +1,26 @@
+---
+# cPanel Git deployment
+# When you click "Deploy HEAD Commit" in cPanel (Git Version Control),
+# cPanel runs these commands from the repository folder
+# (/home/kaydqtuz/repositories/website) and copies each file
+# into your live website folder.
+#
+# Add a new line here whenever you add a page or file to the site.
+# Every file listed must exist in the repository, or the deploy fails.
+
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/katraylor89/public_html/
-    - /bin/cp -R * $DEPLOYPATH
+    - export DEPLOYPATH=/home/kaydqtuz/public_html/
+
+    # Pages
+    - /bin/cp index.html $DEPLOYPATH
+    - /bin/cp Sparkles.html $DEPLOYPATH
+
+    # Styles
+    - /bin/cp site.css $DEPLOYPATH
+    - /bin/cp menu.css $DEPLOYPATH
+    - /bin/cp style.css $DEPLOYPATH
+    - /bin/cp footer.css $DEPLOYPATH
+
+    # Scripts
+    - /bin/cp menu.js $DEPLOYPATH
