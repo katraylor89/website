@@ -27,8 +27,9 @@ if (hasMouse && !reduceMotion) {
   neonCursor({
     canvas,
     resize: 'window',
-    // Settings from the CodePen, except radius2 (the CodePen uses 30,
-    // which tints the whole page purple). Bigger numbers = bigger glow.
+    // Glow settings. radius1 = thickness of the bright line,
+    // radius2 = size of the soft glow around it. Bigger numbers = bigger
+    // glow; around 30 starts to tint the whole page purple.
     shaderPoints: 16,
     curvePoints: 80,
     curveLerp: 0.5,
