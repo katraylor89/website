@@ -21,6 +21,8 @@ deployment:
     - /bin/cp menu.css $DEPLOYPATH
     - /bin/cp style.css $DEPLOYPATH
     - /bin/cp footer.css $DEPLOYPATH
+    - /bin/cp home.css $DEPLOYPATH
 
     # Scripts
     - /bin/cp menu.js $DEPLOYPATH
+    - /bin/cp reviews.js $DEPLOYPATH

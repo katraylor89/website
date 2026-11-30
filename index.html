@@ -9,14 +9,12 @@
   <meta property="og:site_name" content="Kaydee af.">
   <meta property="og:title" content="Kaydee af. | Interactive Web Animations">
   <meta property="og:description" content="Interactive web animations by Kaydee af., including Sparkles, glowing particles that follow your pointer.">
-  <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="menu.css">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="home.css">
 </head>
-<body class="home">
+<body class="pro">
 
-  <!-- Hamburger menu -->
+  <!-- Hamburger menu (same as before) -->
   <header>
     <div class="menu-wrap" id="menuWrap">
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sideMenu">
@@ -26,65 +24,185 @@
       <nav class="side-menu" id="sideMenu" aria-label="Site pages">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
           <li>
-            <a href="index.html#animations-heading">Animations</a>
+            <a href="index.html#work">Animations</a>
             <ul class="submenu">
               <li><a href="Sparkles.html">Sparkles</a></li>
             </ul>
           </li>
+          <li><a href="index.html#reviews">Reviews</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Website content -->
-  <div class="site-layout">
-    <div class="site-header">
-      <h1>Kaydee af.</h1>
-    </div>
+  <!-- Top bar: brand name + call to action -->
+  <div class="topbar">
+    <a class="brand" href="index.html">Kaydee af.</a>
+    <a class="btn btn-small" href="#contact">Get in touch</a>
+  </div>
 
-    <div class="content-container">
-      <div class="welcome">
-        <h3>Welcome</h3>
-        <p>CONTENT HERE BEAUTIFUL.</p>
+  <div class="page">
 
-        <main>
-          <h2>Goddess Kaydee af.</h2>
+    <!-- Banner (like the 850x240 header) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Interactive web design</p>
+      <h1 id="hero-title">Websites that feel alive.</h1>
+      <p class="hero-text">Custom animations and clean, modern pages that make people stop scrolling.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn btn-ghost" href="#reviews">Read reviews</a>
+      </div>
+    </section>
 
-          <section aria-labelledby="animations-heading">
-            <h2 id="animations-heading">PLAY WITH MY GOODIES</h2>
+    <!-- Two columns: main content + sidebar -->
+    <div class="layout">
 
-            <ul class="animations">
+      <main>
+        <section class="panel" id="about" aria-labelledby="about-heading">
+          <h2 class="panel-title" id="about-heading">About</h2>
+          <div class="panel-body">
+            <p>Write a short introduction here: who you are, what you make, and who you make it for. Two or three sentences is plenty.</p>
+            <blockquote class="pull-quote">
+              <p>"Your quote goes here."</p>
+            </blockquote>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="services-heading">
+          <h2 class="panel-title" id="services-heading">What I do</h2>
+          <div class="panel-body">
+            <ul class="features">
               <li>
-                <article>
-                  <a href="Sparkles.html">
-                    <h3>Le Sparkles</h3>
-                    <p>Particles of light that follow your pointer. Click for a burst, press space to pause.</p>
-                  </a>
-                </article>
+                <h3>Web animation</h3>
+                <p>Interactive effects that react to the pointer, scroll and touch.</p>
+              </li>
+              <li>
+                <h3>Site design</h3>
+                <p>Clean layouts that work on phones, tablets and desktops.</p>
+              </li>
+              <li>
+                <h3>Updates &amp; care</h3>
+                <p>Ongoing changes so your site always looks current.</p>
               </li>
             </ul>
-          </section>
+          </div>
+        </section>
 
-          <p></p> <!-- empty paragraph adds space above the quote -->
-        </main>
-      </div>
+        <section class="panel" id="work" aria-labelledby="work-heading">
+          <h2 class="panel-title" id="work-heading">Animations</h2>
+          <div class="panel-body">
+            <ul class="work-list">
+              <li>
+                <a class="work-card" href="Sparkles.html">
+                  <h3>Le Sparkles</h3>
+                  <p>Particles of light that follow your pointer. Click for a burst, press space to pause.</p>
+                  <span class="work-link">View animation &rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
 
-      <blockquote class="quote-block">
-        <p>"Your quote goes here."</p>
-      </blockquote>
+        <!-- Review cards: swipe, scroll, click the arrows or the dots -->
+        <section class="panel" id="reviews" aria-labelledby="reviews-heading">
+          <h2 class="panel-title" id="reviews-heading">Reviews</h2>
+          <div class="panel-body">
+            <div class="carousel" data-carousel>
+              <button class="carousel-btn prev" type="button" aria-label="Previous review" data-prev>&#8249;</button>
 
-      <div class="box-row">
-        <div class="box">Box 1</div>
-        <div class="box">Box 2</div>
-        <div class="box">Box 3</div>
-      </div>
+              <ul class="review-track" data-track tabindex="0" aria-label="Customer reviews, scroll sideways">
+                <!-- Copy one <li> block to add another review -->
+                <li class="review-card">
+                  <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                  <p class="review-text">"Write the review here. Keep it to two or three sentences so the cards stay the same size."</p>
+                  <div class="reviewer">
+                    <span class="avatar" aria-hidden="true">JD</span>
+                    <span><strong>Jane Doe</strong><small>Small business owner</small></span>
+                  </div>
+                </li>
+                <li class="review-card">
+                  <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                  <p class="review-text">"The animations made our page feel brand new. Visitors stay longer and actually click around."</p>
+                  <div class="reviewer">
+                    <span class="avatar" aria-hidden="true">AM</span>
+                    <span><strong>Alex M.</strong><small>Photographer</small></span>
+                  </div>
+                </li>
+                <li class="review-card">
+                  <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                  <p class="review-text">"Fast, friendly, and the site looks great on my phone. Would hire again."</p>
+                  <div class="reviewer">
+                    <span class="avatar" aria-hidden="true">SR</span>
+                    <span><strong>Sam R.</strong><small>Musician</small></span>
+                  </div>
+                </li>
+                <li class="review-card">
+                  <div class="stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;<span class="star-off">&#9733;</span></div>
+                  <p class="review-text">"Clear communication from start to finish, and the result was better than I pictured."</p>
+                  <div class="reviewer">
+                    <span class="avatar" aria-hidden="true">TL</span>
+                    <span><strong>Taylor L.</strong><small>Boutique owner</small></span>
+                  </div>
+                </li>
+                <li class="review-card">
+                  <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                  <p class="review-text">"Everyone who visits asks who made my website. That says it all."</p>
+                  <div class="reviewer">
+                    <span class="avatar" aria-hidden="true">CK</span>
+                    <span><strong>Chris K.</strong><small>Artist</small></span>
+                  </div>
+                </li>
+              </ul>
+
+              <button class="carousel-btn next" type="button" aria-label="Next review" data-next>&#8250;</button>
+              <div class="carousel-dots" data-dots></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <section class="panel" aria-labelledby="updates-heading">
+          <h2 class="panel-title" id="updates-heading">Updates</h2>
+          <ul class="updates">
+            <li><time datetime="2026-11-30">Nov 30, 2026</time>New homepage design is live.</li>
+            <li><time datetime="2026-11-29">Nov 29, 2026</time>Sparkles animation added.</li>
+            <li><time datetime="2026-11-01">Nov 1, 2026</time>Write your next update here.</li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="glance-heading">
+          <h2 class="panel-title" id="glance-heading">At a glance</h2>
+          <dl class="stats">
+            <div><dt>Projects</dt><dd>12+</dd></div>
+            <div><dt>Avg. rating</dt><dd>4.9</dd></div>
+            <div><dt>Reply time</dt><dd>24 hrs</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel" id="contact" aria-labelledby="contact-heading">
+          <h2 class="panel-title" id="contact-heading">Contact</h2>
+          <div class="panel-body">
+            <p>Have a project in mind? Send a message and I'll get back to you within a day.</p>
+            <!-- Change the address below to your real email -->
+            <a class="btn btn-block" href="mailto:you@example.com">Email me</a>
+          </div>
+        </section>
+      </aside>
+
     </div>
   </div>
 
-  <!-- Footer: outside .site-layout, so it stays fixed to the bottom of the window -->
-  <div class="page-footer">&copy; 2026 Kaydee af.</div>
+  <footer class="site-footer">
+    <p>&copy; 2026 Kaydee af. All rights reserved.</p>
+    <p><a href="#hero-title">Back to top &uarr;</a></p>
+  </footer>
 
   <script src="menu.js"></script>
+  <script src="reviews.js"></script>
 </body>
 </html>
