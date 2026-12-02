@@ -19,5 +19,5 @@ if (track && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   track.style.setProperty('--scroll-time', items.length * 6 + 's');
 }
 
-// Footer year
+// Footer year (copyright line)
 document.getElementById('year').textContent = new Date().getFullYear();

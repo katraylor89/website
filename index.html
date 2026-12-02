@@ -11,6 +11,14 @@
 </head>
 <body>
 
+  <!--
+    HOW TO ADD YOUR IMAGES
+    Every spot marked "IMAGE SLOT" is a transparent area.
+    Put an <img> inside it, for example:
+        <img src="images/my-picture.png" alt="Short description">
+    The dashed guide line and the "Image" label disappear once an <img> is inside.
+  -->
+
   <!-- ===================== HEADER ===================== -->
   <header class="site-header">
     <a class="brand" href="#">Header</a>
@@ -33,18 +41,29 @@
 
   <main>
 
-    <!-- ============ SECTION 1: two staggered containers ============ -->
+    <!-- ============ SECTION 1: two staggered containers + two image slots ============ -->
     <section class="section stagger">
 
-      <!-- Container cut at the BOTTOM-RIGHT corner -->
+      <!-- Container 1: cut at the BOTTOM-RIGHT, glowing corner at TOP-LEFT -->
       <div class="frame">
         <article class="panel cut-br" id="about">
           <h2>H2 Heading</h2>
           <p>Container text goes here. Swap this out for your own words.</p>
         </article>
+        <img class="corner-art top-left" src="images/corner.svg" alt="">
       </div>
 
-      <!-- Container cut at the TOP-LEFT corner, with a glowing corner image top-right -->
+      <!-- IMAGE SLOT A (space to the right of container 1) -->
+      <div class="image-slot">
+        <!-- <img src="images/slot-a.png" alt=""> -->
+      </div>
+
+      <!-- IMAGE SLOT B (space to the left of container 2) -->
+      <div class="image-slot">
+        <!-- <img src="images/slot-b.png" alt=""> -->
+      </div>
+
+      <!-- Container 2: cut at the TOP-LEFT, glowing corner at TOP-RIGHT -->
       <div class="frame">
         <article class="panel cut-tl" id="services">
           <h2>H2 Heading</h2>
@@ -56,23 +75,37 @@
     </section>
 
     <!-- ===================== BANNER ===================== -->
+    <!-- IMAGE SLOT (banner): put your banner <img> inside .banner-media.
+         The "Banner" placeholder text hides automatically once your image is in. -->
     <section class="banner">
+      <div class="banner-media">
+        <!-- <img src="images/banner.png" alt=""> -->
+      </div>
       <p class="banner-text">Banner</p>
     </section>
 
-    <!-- ============ SECTION 3: container + scrolling reviews ============ -->
+    <!-- ============ SECTION 3: container + image slot | scrolling reviews ============ -->
     <section class="section split">
 
-      <!-- Container cut at the TOP-RIGHT corner -->
-      <div class="frame">
-        <article class="panel cut-tr" id="contact">
-          <h2>H2 Heading</h2>
-          <p>Container text goes here. Swap this out for your own words.</p>
-        </article>
+      <div class="split-left">
+        <!-- Container 3: cut at the TOP-RIGHT, glowing corner at BOTTOM-LEFT -->
+        <div class="frame">
+          <article class="panel cut-tr" id="contact">
+            <h2>H2 Heading</h2>
+            <p>Container text goes here. Swap this out for your own words.</p>
+          </article>
+          <img class="corner-art bottom-left" src="images/corner.svg" alt="">
+        </div>
+
+        <!-- IMAGE SLOT C (space under container 3, beside the reviews) -->
+        <div class="image-slot">
+          <!-- <img src="images/slot-c.png" alt=""> -->
+        </div>
       </div>
 
       <!-- Scrolling reviews: just add/remove <li> items. The script duplicates
-           them so the scroll loops seamlessly. Hover to pause. -->
+           them so the scroll loops seamlessly. Hover to pause.
+           Glowing corner at BOTTOM-RIGHT. -->
       <div class="frame reviews-frame" id="reviews">
         <div class="panel reviews">
           <h2>Reviews</h2>
@@ -85,6 +118,7 @@
             </ul>
           </div>
         </div>
+        <img class="corner-art bottom-right" src="images/corner.svg" alt="">
       </div>
 
     </section>
@@ -92,16 +126,27 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="site-footer">
-    <!-- Payment types: edit the labels, or replace each <li> with an <img> logo -->
-    <ul class="payments" aria-label="Payment types accepted">
-      <li>Visa</li>
-      <li>Mastercard</li>
-      <li>PayPal</li>
-      <li>Cash App</li>
-    </ul>
 
-    <p class="footer-name">Haviticus</p>
-    <p class="copyright">© <span id="year"></span> Haviticus</p>
+    <!-- Row above the line: copyright on the left, payment types on the right -->
+    <div class="footer-bar">
+      <p class="copyright">© <span id="year"></span> Haviticus</p>
+
+      <!-- Payment types: edit the labels, or replace each <li> with an <img> logo -->
+      <ul class="payments" aria-label="Payment types accepted">
+        <li>Visa</li>
+        <li>Mastercard</li>
+        <li>PayPal</li>
+        <li>Cash App</li>
+      </ul>
+    </div>
+
+    <!-- IMAGE SLOT (footer name): put your "Haviticus" image here and
+         the placeholder word hides automatically. -->
+    <div class="footer-name">
+      <!-- <img src="images/haviticus.png" alt="Haviticus"> -->
+      <span class="footer-name-text">Haviticus</span>
+    </div>
+
   </footer>
 
   <script src="js/main.js"></script>

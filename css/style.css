@@ -204,27 +204,61 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 }
 
 /* =========================================================
+   IMAGE SLOTS — transparent areas for your pictures.
+   While empty they show a faint dashed guide; once an <img>
+   is inside, the guide disappears.
+   ========================================================= */
+.image-slot {
+  position: relative;
+  min-height: 180px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.image-slot img {
+  position: absolute;      /* image fits the slot instead of stretching it */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;     /* use "cover" to fill the whole slot instead */
+}
+.image-slot:not(:has(img)) {
+  outline: 1px dashed var(--red-dim);
+  outline-offset: -1px;
+}
+.image-slot:not(:has(img))::after {
+  content: "Image";
+  font-family: var(--font-display);
+  letter-spacing: .1em;
+  color: var(--red-dim);
+}
+
+/* =========================================================
    SECTION LAYOUTS
    ========================================================= */
 .section { padding: 48px 0; }
 
-/* Section 1: left box high, right box lower */
+/* Section 1: two rows — [box 1 | slot A] then [slot B | box 2] */
 .stagger {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  row-gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 40px;
 }
-.stagger > :nth-child(1) { grid-column: 1 / span 6; }
-.stagger > :nth-child(2) { grid-column: 7 / span 6; margin-top: 140px; }
 
-/* Section 3: box on the left, tall reviews on the right */
+/* Section 3: left column = box 3 + slot C, right column = tall reviews */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
-  align-items: start;
+  align-items: stretch;
 }
-.split > :nth-child(1) { margin-top: 50px; }
+.split-left {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.split-left .image-slot { flex: 1; }
 
 /* =========================================================
    BANNER — full-width band with slanted top and bottom edges
@@ -245,6 +279,18 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
   background: #0d0000 linear-gradient(100deg, #1a0000, #050505 60%, #1a0000);
   clip-path: polygon(0 0, 100% 12%, 100% 88%, 0 100%);
 }
+/* banner image: fills the band inside the red lines */
+.banner-media {
+  position: absolute;
+  inset: var(--border) 0;
+  clip-path: polygon(0 0, 100% 12%, 100% 88%, 0 100%);
+}
+.banner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* use "contain" to show the whole image without cropping */
+}
+.banner:has(.banner-media img) .banner-text { display: none; }  /* placeholder hides once image is in */
 .banner-text {
   position: relative;
   margin: 0;
@@ -285,22 +331,31 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 }
 
 /* =========================================================
-   FOOTER — payment types + giant name
+   FOOTER — copyright + payment types above the line,
+   then the big name (image slot) below it
    ========================================================= */
 .site-footer {
   max-width: 1100px;
   margin: 40px auto 0;
   padding: 0 20px 24px;
 }
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-bottom: 12px;
+  border-bottom: var(--border) solid var(--red);
+}
+.copyright { margin: 0; font-size: .9rem; opacity: .7; }
 .payments {
   list-style: none;
   margin: 0;
-  padding: 0 0 12px;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: 10px;
-  border-bottom: var(--border) solid var(--red);
 }
 .payments li {
   padding: 4px 12px;
@@ -309,18 +364,27 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
   font-weight: 700;
   font-size: .9rem;
 }
+.payments img { height: 28px; width: auto; }
+
 .footer-name {
-  margin: 10px 0 0;
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+.footer-name img {
+  width: 100%;
+  height: auto;
+}
+.footer-name:has(img) .footer-name-text { display: none; }  /* placeholder hides once image is in */
+.footer-name-text {                     /* placeholder word until your image is in */
   font-family: var(--font-display);
   font-size: clamp(4rem, 22vw, 15rem);
   line-height: .9;
-  text-align: center;
   letter-spacing: .02em;
   text-transform: uppercase;
   color: var(--red);
   text-shadow: 0 0 24px rgba(255, 42, 42, .45);
 }
-.copyright { margin: 8px 0 0; text-align: center; font-size: .85rem; opacity: .6; }
 
 /* =========================================================
    SMALL SCREENS
@@ -340,10 +404,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
   .site-nav ul { flex-direction: column; gap: 0; }
   .site-nav a { display: block; padding: 10px 0; }
 
-  .stagger > :nth-child(1),
-  .stagger > :nth-child(2) { grid-column: 1 / -1; margin-top: 0; }
+  .stagger,
   .split { grid-template-columns: minmax(0, 1fr); }
-  .split > :nth-child(1) { margin-top: 0; }
+  .image-slot:not(:has(img)) { display: none; }  /* hide empty slots on phones */
+  .footer-bar { flex-direction: column-reverse; }
   .payments { justify-content: center; }
 }
 
