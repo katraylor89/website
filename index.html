@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haviticus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <a class="brand" href="#">Header</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Open menu</span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ SECTION 1: two staggered containers ============ -->
+    <section class="section stagger">
+
+      <!-- Container cut at the BOTTOM-RIGHT corner -->
+      <div class="frame">
+        <article class="panel cut-br" id="about">
+          <h2>H2 Heading</h2>
+          <p>Container text goes here. Swap this out for your own words.</p>
+        </article>
+      </div>
+
+      <!-- Container cut at the TOP-LEFT corner, with a glowing corner image top-right -->
+      <div class="frame">
+        <article class="panel cut-tl" id="services">
+          <h2>H2 Heading</h2>
+          <p>Container text goes here. Swap this out for your own words.</p>
+        </article>
+        <img class="corner-art top-right" src="images/corner.svg" alt="">
+      </div>
+
+    </section>
+
+    <!-- ===================== BANNER ===================== -->
+    <section class="banner">
+      <p class="banner-text">Banner</p>
+    </section>
+
+    <!-- ============ SECTION 3: container + scrolling reviews ============ -->
+    <section class="section split">
+
+      <!-- Container cut at the TOP-RIGHT corner -->
+      <div class="frame">
+        <article class="panel cut-tr" id="contact">
+          <h2>H2 Heading</h2>
+          <p>Container text goes here. Swap this out for your own words.</p>
+        </article>
+      </div>
+
+      <!-- Scrolling reviews: just add/remove <li> items. The script duplicates
+           them so the scroll loops seamlessly. Hover to pause. -->
+      <div class="frame reviews-frame" id="reviews">
+        <div class="panel reviews">
+          <h2>Reviews</h2>
+          <div class="reviews-window">
+            <ul class="reviews-track">
+              <li><blockquote>“Placeholder review. Replace with a real customer quote.”</blockquote><cite>— Customer name</cite></li>
+              <li><blockquote>“Another placeholder review, a little longer, so you can see how text wraps inside the box.”</blockquote><cite>— Customer name</cite></li>
+              <li><blockquote>“Short one.”</blockquote><cite>— Customer name</cite></li>
+              <li><blockquote>“Placeholder review. Replace with a real customer quote.”</blockquote><cite>— Customer name</cite></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <!-- Payment types: edit the labels, or replace each <li> with an <img> logo -->
+    <ul class="payments" aria-label="Payment types accepted">
+      <li>Visa</li>
+      <li>Mastercard</li>
+      <li>PayPal</li>
+      <li>Cash App</li>
+    </ul>
+
+    <p class="footer-name">Haviticus</p>
+    <p class="copyright">© <span id="year"></span> Haviticus</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

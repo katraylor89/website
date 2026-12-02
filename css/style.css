@@ -1,0 +1,357 @@
+/* =========================================================
+   THEME — change colors, fonts and sizes here
+   ========================================================= */
+:root {
+  --red: #ff2a2a;          /* main accent / borders */
+  --red-dim: #8a1010;      /* softer red for subtle lines */
+  --bg: #050505;           /* page background */
+  --panel: #0b0b0b;        /* inside of containers */
+  --text: #f1e6e6;         /* body text */
+
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-body: "Rajdhani", "Segoe UI", sans-serif;
+
+  --border: 3px;           /* outline thickness of containers */
+  --cut: 56px;             /* size of the cut corners */
+  --glow: 0 0 6px rgba(255, 42, 42, .55);
+}
+
+/* =========================================================
+   BASICS
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 1.1rem/1.5 var(--font-body);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: .04em; margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* =========================================================
+   HEADER — slanted "/HEADER" title + nav menu on the right
+   ========================================================= */
+.site-header {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+}
+
+.brand {
+  position: relative;
+  display: inline-block;
+  padding: 4px 28px 2px 64px;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--red);
+  border-bottom: var(--border) solid var(--red);
+  text-shadow: var(--glow);
+  filter: drop-shadow(var(--glow));
+}
+/* the "/" slash on the left */
+.brand::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--border) * -1);
+  width: var(--border);
+  height: calc(100% + 20px);
+  background: var(--red);
+  transform-origin: bottom left;
+  transform: rotate(30deg);
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 22px;
+}
+.site-nav a {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+  color: var(--red);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s, text-shadow .2s;
+}
+.site-nav a:hover { border-color: var(--red); text-shadow: var(--glow); }
+
+/* hamburger button (only shown on small screens) */
+.nav-toggle {
+  display: none;
+  width: 48px; height: 48px;
+  background: none;
+  border: var(--border) solid var(--red);
+  cursor: pointer;
+  position: relative;
+}
+.nav-toggle .bars,
+.nav-toggle .bars::before,
+.nav-toggle .bars::after {
+  position: absolute;
+  left: 11px; right: 11px;
+  height: 3px;
+  background: var(--red);
+  content: "";
+}
+.nav-toggle .bars { top: 50%; transform: translateY(-50%); }
+.nav-toggle .bars::before { left: 0; right: 0; top: -8px; }
+.nav-toggle .bars::after  { left: 0; right: 0; top: 8px; }
+
+/* =========================================================
+   CUT-CORNER CONTAINERS
+   .frame  = wrapper (holds glow + corner image)
+   .panel  = the box. Add ONE of: .cut-tl .cut-tr .cut-br .cut-bl
+   ========================================================= */
+.frame {
+  position: relative;
+  filter: drop-shadow(var(--glow));
+}
+
+.panel {
+  --c: calc(var(--cut) - var(--border) * .586);
+  position: relative;
+  padding: 28px 34px 36px;
+  background: var(--red);               /* shows as the outline */
+  clip-path: var(--shape, none);
+}
+.panel::before {                        /* inner fill */
+  content: "";
+  position: absolute;
+  inset: var(--border);
+  background: var(--panel);
+  clip-path: var(--inner, none);
+}
+.panel > * { position: relative; }
+
+.panel h2 {
+  color: var(--red);
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.panel h2::after {                      /* little underline under the H2 */
+  content: "";
+  display: block;
+  width: 70px;
+  height: 2px;
+  margin: 4px auto 0;
+  background: var(--red);
+}
+.panel p { margin: 0; }
+
+.cut-tl {
+  --shape: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+  --inner: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c));
+}
+.cut-tr {
+  --shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  --inner: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+}
+.cut-br {
+  --shape: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  --inner: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+}
+.cut-bl {
+  --shape: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  --inner: polygon(0 0, 100% 0, 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+}
+
+/* =========================================================
+   GLOWING CORNER IMAGE
+   ========================================================= */
+.corner-art {
+  position: absolute;
+  width: 72px;
+  pointer-events: none;
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+.corner-art.top-right    { top: -12px;    right: -12px; }
+.corner-art.top-left     { top: -12px;    left: -12px;  transform: scaleX(-1); }
+.corner-art.bottom-right { bottom: -12px; right: -12px; transform: scaleY(-1); }
+.corner-art.bottom-left  { bottom: -12px; left: -12px;  transform: rotate(180deg); }
+
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px var(--red)); }
+  50%      { filter: drop-shadow(0 0 10px var(--red)) drop-shadow(0 0 22px var(--red)); }
+}
+
+/* =========================================================
+   SECTION LAYOUTS
+   ========================================================= */
+.section { padding: 48px 0; }
+
+/* Section 1: left box high, right box lower */
+.stagger {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  row-gap: 24px;
+}
+.stagger > :nth-child(1) { grid-column: 1 / span 6; }
+.stagger > :nth-child(2) { grid-column: 7 / span 6; margin-top: 140px; }
+
+/* Section 3: box on the left, tall reviews on the right */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.split > :nth-child(1) { margin-top: 50px; }
+
+/* =========================================================
+   BANNER — full-width band with slanted top and bottom edges
+   ========================================================= */
+.banner {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 70px 20px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 12%, 100% 88%, 0 100%);
+  text-align: center;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: var(--border) 0;
+  background: #0d0000 linear-gradient(100deg, #1a0000, #050505 60%, #1a0000);
+  clip-path: polygon(0 0, 100% 12%, 100% 88%, 0 100%);
+}
+.banner-text {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 1;
+  color: var(--red);
+  text-shadow: 0 0 18px rgba(255, 42, 42, .6);
+}
+
+/* =========================================================
+   SCROLLING REVIEWS
+   ========================================================= */
+.reviews { padding-bottom: 28px; }
+.reviews-window {
+  height: 340px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+.reviews-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  animation: scroll-up var(--scroll-time, 30s) linear infinite;
+}
+.reviews-window:hover .reviews-track { animation-play-state: paused; }
+.reviews-track li {
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--red-dim);
+}
+.reviews-track blockquote { margin: 0 0 6px; }
+.reviews-track cite { color: var(--red); font-style: normal; font-weight: 700; }
+
+@keyframes scroll-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }  /* list is doubled by main.js */
+}
+
+/* =========================================================
+   FOOTER — payment types + giant name
+   ========================================================= */
+.site-footer {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding: 0 20px 24px;
+}
+.payments {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  border-bottom: var(--border) solid var(--red);
+}
+.payments li {
+  padding: 4px 12px;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-weight: 700;
+  font-size: .9rem;
+}
+.footer-name {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 22vw, 15rem);
+  line-height: .9;
+  text-align: center;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-shadow: 0 0 24px rgba(255, 42, 42, .45);
+}
+.copyright { margin: 8px 0 0; text-align: center; font-size: .85rem; opacity: .6; }
+
+/* =========================================================
+   SMALL SCREENS
+   ========================================================= */
+@media (max-width: 760px) {
+  .nav-toggle { display: block; flex: none; }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%; left: 20px; right: 20px;
+    z-index: 10;
+    background: var(--bg);
+    border: var(--border) solid var(--red);
+    padding: 10px 20px;
+  }
+  .site-nav.open { display: block; }
+  .site-nav ul { flex-direction: column; gap: 0; }
+  .site-nav a { display: block; padding: 10px 0; }
+
+  .stagger > :nth-child(1),
+  .stagger > :nth-child(2) { grid-column: 1 / -1; margin-top: 0; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split > :nth-child(1) { margin-top: 0; }
+  .payments { justify-content: center; }
+}
+
+/* =========================================================
+   REDUCED MOTION — turns off animations for those who ask
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .corner-art { animation: none; filter: drop-shadow(0 0 8px var(--red)); }
+  .reviews-track { animation: none; }
+  .reviews-window { overflow-y: auto; }
+}
